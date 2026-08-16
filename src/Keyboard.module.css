@@ -1,26 +1,85 @@
 .btn {
   width: 100%;
-  border: 3px solid black;
-  background: none;
   aspect-ratio: 1 / 1;
-  font-size: 2.5rem;
+
+  border: 2px solid #222;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #222;
+
+  font-size: 2rem;
+  font-weight: 700;
   text-transform: uppercase;
-  padding: .5rem;
-  font-weight: bold;
+
+  padding: 0.5rem;
+
   cursor: pointer;
-  color: black;
+
+  box-shadow: 0 4px 0 #222;
+
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
+/* Hover */
+.btn:hover:not(:disabled) {
+  background-color: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #222;
+}
+
+/* Click */
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #222;
+}
+
+/* Keyboard focus */
+.btn:focus-visible {
+  outline: 3px solid #4dabf7;
+  outline-offset: 3px;
+}
+
+/* Correct letter */
 .btn.active {
-  background-color: hsl(200, 100%, 50%);
+  background-color: #4dabf7;
+  border-color: #228be6;
   color: white;
+  box-shadow: 0 4px 0 #1971c2;
 }
 
+/* Wrong letter */
 .btn.inactive {
-  opacity: .3;
+  background-color: #f1f1f1;
+  color: #999;
+  border-color: #ccc;
+  box-shadow: none;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.btn:hover:not(:disabled),
-.btn:focus:not(:disabled) {
-  background-color: hsl(200, 100%, 75%);
+/* Disabled after game ends */
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .btn {
+    font-size: 1.5rem;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .btn {
+    font-size: 1.2rem;
+    border-width: 1.5px;
+    box-shadow: 0 3px 0 #222;
+  }
 }
