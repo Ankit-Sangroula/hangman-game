@@ -1,32 +1,33 @@
-type HangmanWordProps = {
-  guessedLetters: string[]
-  wordToGuess: string
-  reveal?: boolean
-}
+import styles from "./HangmanWord.module.css";
 
-export function HangmanWord({guessedLetters, wordToGuess, reveal=false}:HangmanWordProps) {
+type HangmanWordProps = {
+  guessedLetters: string[];
+  wordToGuess: string;
+  reveal?: boolean;
+};
+
+export function HangmanWord({
+  guessedLetters,
+  wordToGuess,
+  reveal = false,
+}: HangmanWordProps) {
   return (
-    <div
-      style={{
-        display: "flex",
-        gap: ".25em",
-        fontSize: "6rem",
-        fontWeight: "bold",
-        textTransform: "uppercase",
-        fontFamily: "monospace",
-      }}
-    >
-      {wordToGuess.split("").map((letter, index) => (
-        <span style={{ borderBottom: ".1em solid black" }} key={index}>
-            <span style={{
-                visibility: guessedLetters.includes(letter)|| reveal ?"visible":"hidden",
-                color:!guessedLetters.includes(letter) && reveal ? "red" : "black"
-            }}
+    <div className={styles.word}>
+      {wordToGuess.split("").map((letter, index) => {
+        const isGuessed = guessedLetters.includes(letter);
+
+        return (
+          <span className={styles.letter} key={index}>
+            <span
+              className={`${styles.hiddenLetter} ${
+                isGuessed || reveal ? styles.visible : ""
+              } ${!isGuessed && reveal ? styles.wrong : ""}`}
             >
-                {letter}
+              {letter}
             </span>
-            </span>
-      ))}
+          </span>
+        );
+      })}
     </div>
   );
 }
