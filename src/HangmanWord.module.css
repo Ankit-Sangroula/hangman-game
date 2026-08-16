@@ -1,0 +1,68 @@
+.word {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25em;
+
+  font-size: 6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: monospace;
+}
+
+/* Each individual letter slot */
+.letter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 0.7em;
+  height: 1.1em;
+
+  border-bottom: 0.08em solid #222;
+}
+
+/* Hidden letters */
+.hiddenLetter {
+  visibility: hidden;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Revealed letters */
+.visible {
+  visibility: visible;
+  animation: reveal 0.2s ease;
+}
+
+/* Wrong letters revealed when player loses */
+.wrong {
+  color: #e03131;
+}
+
+/* Small reveal animation */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .word {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .word {
+    font-size: 3rem;
+  }
+}
